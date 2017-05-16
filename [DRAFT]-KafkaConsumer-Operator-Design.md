@@ -1,5 +1,3 @@
-# KafkaConsumer Operator Design
-
 The KafkaConsumer operator is used to consume messages from Kafka topics. The operator can be configured to consume messages from one or more topics, as well as consume messages from specific partitions within topics. 
 
 ### Supported SPL types
