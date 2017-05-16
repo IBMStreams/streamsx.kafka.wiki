@@ -16,7 +16,7 @@ The operator supports the following SPL types for the key and message attributes
 | --- | --- | --- |
 | propertiesFile | | Specifies the name of the properties file containing Kafka properties. |
 | appConfigName | | Specifies the name of the application configuration containing Kafka properties. |
-| startPosition | End | Specifies whether the operator should start reading from the end of the topic, or start reading all messages from the beginning of the topic. Valid options include: `Start`, `End`.
+| startPosition | End | Specifies whether the operator should start reading from the end of the topic, or start reading all messages from the beginning of the topic. Valid options include: `Beginning`, `End`.
 | topics | | Specifies the topic or topics that the consumer should subscribe to. To assign a consumer to specific partitions with a topic, append the partition numbers to the end of the topic name using this format: <topic>:<partition_num>,<partition_num>. For example, to assign the consumer to partitions 1, 3 & 6 for topic "test", set the value of this parameter to: "test:1,3,6". |
 | outputKeyAttrName | "key" | Specifies the output attribute name that should contain the key. If not specified, the operator will attempt to store the message in an attribute named 'key'. |
 | outputMessageAttrName | "message" | Specifies the output attribute name that will contain the message. If not specified, the operator will attempt to store the message in an attribute named 'message'. |
@@ -43,7 +43,7 @@ Users can override this behaviour and specify which deserializer to use by setti
 The operator is capable of taking advantage of Kafka's group management functionality. In order for the operator to use this functionality, the following requirements must be met
 
  * The operator cannot be in a consistent region
- * The **startPosition** parameter value cannot be `Start`
+ * The **startPosition** parameter value cannot be `Beginning` (must be `End` or not specified)
  * None of the topics specified by the **topics** parameter can specify which partition to be assigned to
 
 ### Input Ports
