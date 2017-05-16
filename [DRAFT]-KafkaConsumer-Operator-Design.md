@@ -38,6 +38,14 @@ The operator will automatically select the appropriate deserializers for the key
 
 Users can override this behaviour and specify which deserializer to use by setting the `key.deserializer` and `value.deserializer` properties. 
 
+### Kafka's Group Management
+
+The operator is capable of taking advantage of Kafka's group management functionality. In order for the operator to use this functionality, the following requirements must be met
+
+ * The operator cannot be in a consistent region
+ * The **startPosition** parameter value cannot be `Start`
+ * None of the topics specified by the **topics** parameter can specify which partition to be assigned to
+
 ### Input Ports
 
 The operator does not have any input ports.
