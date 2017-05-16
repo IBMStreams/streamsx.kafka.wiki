@@ -1,0 +1,57 @@
+# KafkaConsumer Operator Design
+
+The KafkaConsumer operator is used to consume messages from Kafka topics. The operator can be configured to consume messages from one or more topics, as well as consume messages from specific partitions within topics. 
+
+### Supported SPL types
+
+The operator supports the following SPL types for the key and message attributes: 
+
+ * rstring
+ * int8/int16/int32/int64
+ * uint8/uint16/uint32/uint64
+ * float32/float64
+ * blob
+
+### Parameters
+
+| Parameter Name | Default | Description |
+| --- | --- | --- |
+| propertiesFile | | Specifies the name of the properties file containing Kafka properties. |
+| appConfigName | | Specifies the name of the application configuration containing Kafka properties. |
+| startPosition | End | Specifies whether the operator should start reading from the end of the topic, or start reading all messages from the beginning of the topic. Valid options include: `Start`, `End`.
+| topics | | Specifies the topic or topics that the consumer should subscribe to. To assign a consumer to specific partitions with a topic, append the partition numbers to the end of the topic name using this format: <topic>:<partition_num>,<partition_num>. For example, to assign the consumer to partitions 1, 3 & 6 for topic "test", set the value of this parameter to: "test:1,3,6". |
+| outputKeyAttrName | "key" | Specifies the output attribute name that should contain the key. If not specified, the operator will attempt to store the message in an attribute named 'key'. |
+| outputMessageAttrName | "message" | Specifies the output attribute name that will contain the message. If not specified, the operator will attempt to store the message in an attribute named 'message'. |
+| outputTopicAttrName | "topic" | Specifies the output attribute name that should contain the topic. If not specified, the operator will attempt to store the message in an attribute named 'topic'. |
+| userLib | '[application_dir]/etc/libs' | Allows the user to specify paths to JAR files that should be loaded into the operators classpath. This is useful if the user wants to be able to specify their own partitioners. The value of this parameter can either point to a specific JAR file, or to a directory. In the case of a directory, the operator will load all files ending in *.jar into the classpath.  By default, this parameter will load all jar files found in <application_dir>/etc/libs. |
+| triggerCount | | This parameter specifies the approximate number of messages that will be submitted to the output port before initiating a checkpoint. The operator retrieves batches of messages from Kafka, and the consistent region is only started after all messages in the batch have been submitted. The implication of this is that more tuples maybe submitted by the operator before a consistent region is triggered. This parameter is only used if the operator is the start of a consistent region. |
+
+### Automatic deserialization
+
+The operator will automatically select the appropriate deserializers for the key and message based on their types. The following table outlines which deserializer will be used given a particular type: 
+
+| Deserializer | SPL Types |
+| --- | --- |
+| org.apache.kafka.common.serialization.StringDeserializer | rstring |
+| org.apache.kafka.common.serialization.IntegerDeserializer | int8, int16, int32, uint8, uint16, uint32 |
+| org.apache.kafka.common.serialization.LongDeserializer | int64, uint64 |
+| org.apache.kafka.common.serialization.DoubleDeserializer | float32, float64 |
+| org.apache.kafka.common.serialization.ByteArrayDeserializer | blob | 
+
+Users can override this behaviour and specify which deserializer to use by setting the `key.deserializer` and `value.deserializer` properties. 
+
+### Input Ports
+
+The operator does not have any input ports.
+
+### Output Ports
+
+The operator will have a single output port. Each individual record retrieved from each of the Kafka topics will be submitted as a tuple to this output port. The `outputKeyAttrName`, `outputMessageAttrName` and `outputTopicAttrName` parameters are used to specify the attributes that will contain the record contents.
+
+### Error Handling
+
+TBD
+
+### Consistent Region Support
+
+This operator can be used inside a consistent region. Operator driven and periodical checkpointing are supported. Partitions to be read from must be specified. Resetting to initial state is not supported because the intial offset cannot be saved and may not be present in the Kafka log. In the case of a reset to initial state after operator crash, messages will start being read from the time of reset.
