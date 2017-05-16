@@ -46,6 +46,8 @@ The operator is capable of taking advantage of Kafka's group management function
  * The **startPosition** parameter value cannot be `Beginning` (must be `End` or not specified)
  * None of the topics specified by the **topics** parameter can specify which partition to be assigned to
 
+In addition to the above, the application needs to set the `group.id` Kafka property in order to assign the KafkaConsumer to a specific group. 
+
 ### Input Ports
 
 The operator does not have any input ports.
