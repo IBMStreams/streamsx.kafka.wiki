@@ -58,7 +58,8 @@ The operator will have a single output port. Each individual record retrieved fr
 
 ### Error Handling
 
-TBD
+ * Need to specify in what cases the operator will terminate due to an error - **TODO**
+ * Need to specify how the operator will handle exceptions thrown by Kafka - **TODO**
 
 ### Consistent Region Support
 
