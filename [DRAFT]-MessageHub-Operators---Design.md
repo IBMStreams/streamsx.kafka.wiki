@@ -15,4 +15,4 @@ To accomplish this goal, the operators will provide the following functionality:
 
 | Parameter Name | Default | Description |
 | --- | --- | --- |
-| messageHubCredsFile | | Specifies the name of the file that contains the entire MessageHub credentials JSON. |
+| messageHubCredsFile | `etc/messagehub.json` | Specifies the name of the file that contains the entire MessageHub credentials JSON. By default, this parameter will look for a file named `messagehub.json` in the applications `etc` directory. |
