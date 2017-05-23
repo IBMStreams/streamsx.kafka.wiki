@@ -64,9 +64,22 @@ The operator will have a single output port. Each individual record retrieved fr
 
 ### Error Handling
 
+#### Exception due to poll()
+
+| Exception | Handling |
+| --- | --- |
+| org.apache.kafka.common.errors.SerializationException | For now, the operator has to throw a RuntimeException, which will cause the operator to restart. This exception can happen if there is a message on the queue that the Consumer is unable to deserialize with the specified deserializer. As of v0.10.2, there is no way to skip this message. Calling poll() after receiving this error results in the same set of records being retrieved, thus causing the same SerializationException to be thrown. This issue has been raised with Kafka and it appears to be getting fixed in the next release: [KAFKA-4740](https://issues.apache.org/jira/browse/KAFKA-4740) |
+| org.apache.kafka.clients.consumer.InvalidOffsetException | It is unlikely that this exception will be encountered. If this is encountered, a RuntimeException will be thrown resulting in the operator restarting. |
+| org.apache.kafka.common.errors.WakeupException | Should not be encountered as there is no place in the code where KafkaConsumer.wakeup() is being called. If for some reason this exception is encountered, a RuntimeException will be thrown, causing the operator to restart. |
+| org.apache.kafka.common.errors.InterruptException | A RuntimeException exception will be thrown, causing the operator to restart. |
+| org.apache.kafka.common.KafkaException | This is described as a catch-all for unrecoverable errors (both existing and future errors). As this is described as "unrecoverable", the operator will throw a RuntimeException. |
+| java.lang.IllegalArgumentException | Only occurs if the timeout value set on poll() is negative. Since the timeout is controlled internally, this exception should not occur |
+| java.lang.IllegalStateException | Only occurs if the operator is not subscribed to any topics or manually assigned to any partitions. The operator will perform internal checks to make sure that at least one topic is being subscribed (assigned) to. Therefore, this exception should not occur. |
+
+
  * Need to specify in what cases the operator will terminate due to an error - **TODO**
  * Need to specify how the operator will handle exceptions thrown by Kafka - **TODO**
 
 ### Consistent Region Support
 
-This operator can be used inside a consistent region. Operator driven and periodical checkpointing are supported. Partitions to be read from must be specified. Resetting to initial state is not supported because the intial offset cannot be saved and may not be present in the Kafka log. In the case of a reset to initial state after operator crash, messages will start being read from the time of reset.
+This operator can be used inside a consistent region. Operator driven and periodical checkpointing are supported. Partitions to be read from must be specified. Resetting to initial state is not supported because the initial offset cannot be saved and may not be present in the Kafka log. In the case of a reset to initial state after operator crash, messages will start being read from the time of reset.
