@@ -4,7 +4,7 @@ The KafkaProducer operator is used to produce messages on Kafka topics. The oper
 
 These operators will only support Apache Kafka v0.10.x. For older versions of Kafka, it is recommended that the Kafka operators from the **com.ibm.streamsx.messaging** toolkit be used. 
 
-### Support SPL Types
+### Supported SPL Types
 
 The operator supports the following SPL types for the key and message attributes:
 
@@ -14,9 +14,7 @@ The operator supports the following SPL types for the key and message attributes
  * float64, ~~float32~~ (see note below)
  * blob
 
-**NOTE:** As of Kafka v0.10.2.0, there is not support for (de)serializing `java.Lang.Float` data types. Therefore, the `float32` SPL type cannot be supported as key and message attribute types (`float32` maps to `java.Lang.Float`). 
-
-Support for (de)serialization`java.Lang.Float` will be added in v0.11.0.0 as per this issue: [KAFKA-4769](https://issues.apache.org/jira/browse/KAFKA-4769). Adding support `float32` data types should be re-evaluated once v0.11.0.0 is available. 
+**NOTE:** As of Kafka v0.10.2.0, there is not support for (de)serializing `java.Lang.Float` data types. Therefore, the `float32` SPL type cannot be supported as key and message attribute types (`float32` maps to `java.Lang.Float`). Support for (de)serialization`java.Lang.Float` will be added in v0.11.0.0 as per this issue: [KAFKA-4769](https://issues.apache.org/jira/browse/KAFKA-4769). Adding support `float32` data types should be re-evaluated once v0.11.0.0 is available. 
 
 ### Parameters
 
