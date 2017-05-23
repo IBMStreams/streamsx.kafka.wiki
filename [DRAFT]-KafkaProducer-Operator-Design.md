@@ -1,5 +1,9 @@
 The KafkaProducer operator is used to produce messages on Kafka topics. The operator can be configured to produce messages to one or more topics.
 
+### Apache Kafka - Supported Version
+
+These operators will only support Apache Kafka v0.10.x. For older versions of Kafka, it is recommended that the Kafka operators from the **com.ibm.streamsx.messaging** toolkit be used. 
+
 ### Support SPL Types
 
 The operator supports the following SPL types for the key and message attributes:
