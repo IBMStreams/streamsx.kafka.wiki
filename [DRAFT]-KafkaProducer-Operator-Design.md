@@ -27,7 +27,6 @@ The operator supports the following SPL types for the key and message attributes
 | messageAttrName | "message" | Specifies the name of the input attribute that contains the message payload. If not specified, the operator will look for an input attribute named "message". If this parameter is not specified and there is no input attribute named "message", the operator will throw an exception and terminate. |
 | keyAttrName | "key" | Specifies the name of the input attribute that contains the Kafka key value. If not specified, the operator will look for an input attribute named "key".
 | topicAttrName | "topic" | Specifies the name of the input attribute that contains the name of the topic that the message should be written to. If this parameter is not specified, the operator will attempt to look for an input attribute named `topic`. This parameter value is overridden if the **topic** parameter is specified.
-| consistentRegionPolicy | `AtLeastOnce` | Specifies how the operator should behave when in a consistent region. Valid options include: `AtLeastOnce` and `ExactlyOnce`. If `AtLeastOnce` is specified, the operator will simply write all tuples it receives after a reset. This policy can lead to duplicate tuples being written to the Kafka queue. If `ExactlyOnce` is specified, the operator will ensure that duplicate messages are not written to the topic and that each tuple is written to the topic exactly once. See this link for more details on how this operator achieves exactly once processing: [KafkaProducer Exactly Once Design Document - NOT YET AVAILABLE](http://not_available_yet)
 
 ### Automatic Serialization
 
@@ -53,15 +52,8 @@ The operator does not have any output ports.
 
 ### Consistent Region Strategy
 
-The operator can be part of a consistent region. The operator is capable of supporting at least once and exactly once message delivery semantics.
+The operator can be part of a consistent region, however it cannot be the start of a consistent region. The operator is capable of supporting at least once message delivery semantics.
 
-#### At least once
-
-**TODO**
-
-#### Exactly once
-
-**TODO**
 
 ### Error Handling
 
