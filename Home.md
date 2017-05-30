@@ -8,7 +8,7 @@
 | Toolkit Version | Supported Kafka Version | Release Date |
 | --- | --- | --- |
 | v1.0.0 | v0.10.x | End of June 2017 |
-| v2.0.0 | v0.11 | July-Aug 2017 (dependent on release date of Kafka v0.11) |
+| v2.0.0 | v0.11 | July-Aug 2017 |
 | v3.0.0 | v0.12 | TBD |
 
 ### v1.0.0 (End of June 2017)
