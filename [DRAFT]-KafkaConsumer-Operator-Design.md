@@ -9,8 +9,8 @@ These operators will only support Apache Kafka v0.10.x. For older versions of Ka
 The operator supports the following SPL types for the key and message attributes:
 
  * rstring
- * int8/int16/int32/int64
- * uint8/uint16/uint32/uint64
+ * int32/int64
+ * uint32/uint64
  * float64, ~~float32~~ (see note below)
  * blob
 
