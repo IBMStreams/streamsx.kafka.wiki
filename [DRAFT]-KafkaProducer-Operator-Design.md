@@ -9,12 +9,12 @@ These operators will only support Apache Kafka v0.10.x. For older versions of Ka
 The operator supports the following SPL types for the key and message attributes:
 
  * rstring
- * int8/int16/int32/int64
- * uint8/uint16/uint32/uint64
+ * int32/int64
+ * uint32/uint64
  * float64, ~~float32~~ (see note below)
  * blob
 
-**NOTE:** As of Kafka v0.10.2.0, there is no support for (de)serializing `java.Lang.Float` data types. Therefore, the `float32` SPL type cannot be supported as key and message attribute types (`float32` maps to `java.Lang.Float`). Support for (de)serialization`java.Lang.Float` will be added in v0.11.0.0 as per this issue: [KAFKA-4769](https://issues.apache.org/jira/browse/KAFKA-4769). Adding support `float32` data types should be re-evaluated once v0.11.0.0 is available. 
+**NOTE 1:** As of Kafka v0.10.2.0, there is no support for (de)serializing `java.Lang.Float` data types. Therefore, the `float32` SPL type cannot be supported as key and message attribute types (`float32` maps to `java.Lang.Float`). Support for (de)serialization`java.Lang.Float` will be added in v0.11.0.0 as per this issue: [KAFKA-4769](https://issues.apache.org/jira/browse/KAFKA-4769). Adding support `float32` data types should be re-evaluated once v0.11.0.0 is available. 
 
 ### Parameters
 
