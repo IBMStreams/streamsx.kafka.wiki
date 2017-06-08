@@ -23,7 +23,7 @@ The operator supports the following SPL types for the key and message attributes
 | propertiesFile | | Specifies the name of the properties file containing Kafka properties. |
 | appConfigName | | Specifies the name of the application configuration containing Kafka properties. |
 | userLib | '[application_dir]/etc/libs' | Allows the user to specify paths to JAR files that should be loaded into the operators classpath. This is useful if the user wants to be able to specify their own partitioners. The value of this parameter can either point to a specific JAR file, or to a directory. In the case of a directory, the operator will load all files ending in *.jar into the classpath.  By default, this parameter will load all jar files found in <application_dir>/etc/libs. |
-| topics | | Specifies the topic(s) that the producer should send messages to. The value of this parameter will take precedence over the **topicAttrName** parameter. This parameter will also take precedence if the input tuple schema contains an attribute named `topic`.|
+| topic | | Specifies the topic(s) that the producer should send messages to. The value of this parameter will take precedence over the **topicAttrName** parameter. This parameter will also take precedence if the input tuple schema contains an attribute named `topic`.|
 | messageAttrName | "message" | Specifies the name of the input attribute that contains the message payload. If not specified, the operator will look for an input attribute named "message". If this parameter is not specified and there is no input attribute named "message", the operator will throw an exception and terminate. |
 | keyAttrName | "key" | Specifies the name of the input attribute that contains the Kafka key value. If not specified, the operator will look for an input attribute named "key".
 | topicAttrName | "topic" | Specifies the name of the input attribute that contains the name of the topic that the message should be written to. If this parameter is not specified, the operator will attempt to look for an input attribute named `topic`. This parameter value is overridden if the **topic** parameter is specified.
@@ -35,9 +35,9 @@ The operator will automatically select the appropriate serializers for the key a
 | Deserializer | SPL Types |
 | --- | --- |
 | org.apache.kafka.common.serialization.StringSerializer | rstring |
-| org.apache.kafka.common.serialization.IntegerSerializer | int8, int16, int32, uint8, uint16, uint32 |
+| org.apache.kafka.common.serialization.IntegerSerializer | int32, uint32 |
 | org.apache.kafka.common.serialization.LongSerializer | int64, uint64 |
-| org.apache.kafka.common.serialization.DoubleSerializer | float32, float64 |
+| org.apache.kafka.common.serialization.DoubleSerializer | float64 |
 | org.apache.kafka.common.serialization.ByteArraySerializer | blob |
 
 Users can override this behaviour and specify which serializer to use by setting the `key.serializer` and `value.serializer` properties.
