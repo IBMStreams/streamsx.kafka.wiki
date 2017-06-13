@@ -25,9 +25,9 @@ The operator supports the following SPL types for the key and message attributes
 | startPosition | End | Specifies whether the operator should start reading from the end of the topic, or start reading all messages from the beginning of the topic. Valid options include: `Beginning`, `End`.
 | topic | | Specifies the topic or topics that the consumer should subscribe to. To assign the consumer to specific partitions, use the **partitions** parameter. |
 | partition | | Specifies the partitions that the consumer should be assigned to for each of the topics specified. It should be noted that using this parameter will "assign" the consumer to the specified topics, rather than "subscribe" to them. This implies that the consumer will not use Kafka's group management feature. |
-| outputKeyAttrName | "key" | Specifies the output attribute name that should contain the key. If not specified, the operator will attempt to store the message in an attribute named 'key'. |
-| outputMessageAttrName | "message" | Specifies the output attribute name that will contain the message. If not specified, the operator will attempt to store the message in an attribute named 'message'. |
-| outputTopicAttrName | "topic" | Specifies the output attribute name that should contain the topic. If not specified, the operator will attempt to store the message in an attribute named 'topic'. |
+| outputKeyAttributeName | "key" | Specifies the output attribute name that should contain the key. If not specified, the operator will attempt to store the message in an attribute named 'key'. |
+| outputMessageAttributeName | "message" | Specifies the output attribute name that will contain the message. If not specified, the operator will attempt to store the message in an attribute named 'message'. |
+| outputTopicAttributeName | "topic" | Specifies the output attribute name that should contain the topic. If not specified, the operator will attempt to store the message in an attribute named 'topic'. |
 | userLib | '[application_dir]/etc/libs' | Allows the user to specify paths to JAR files that should be loaded into the operators classpath. This is useful if the user wants to be able to specify their own partitioners. The value of this parameter can either point to a specific JAR file, or to a directory. In the case of a directory, the operator will load all files ending in *.jar into the classpath.  By default, this parameter will load all jar files found in <application_dir>/etc/libs. |
 | triggerCount | | This parameter specifies the approximate number of messages that will be submitted to the output port before initiating a checkpoint. The operator retrieves batches of messages from Kafka, and the consistent region is only started after all messages in the batch have been submitted. The implication of this is that more tuples maybe submitted by the operator before a consistent region is triggered. This parameter is only used if the operator is the start of a consistent region. |
 
@@ -77,7 +77,7 @@ The operator does not have any input ports.
 
 ### Output Ports
 
-The operator will have a single output port. Each individual record retrieved from each of the Kafka topics will be submitted as a tuple to this output port. The `outputKeyAttrName`, `outputMessageAttrName` and `outputTopicAttrName` parameters are used to specify the attributes that will contain the record contents.
+The operator will have a single output port. Each individual record retrieved from each of the Kafka topics will be submitted as a tuple to this output port. The `outputKeyAttributeName`, `outputMessageAttributeName` and `outputTopicAttributeName` parameters are used to specify the attributes that will contain the record contents.
 
 ### Error Handling
 
