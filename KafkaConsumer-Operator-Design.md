@@ -22,7 +22,7 @@ The operator supports the following SPL types for the key and message attributes
 | --- | --- | --- |
 | propertiesFile | | Specifies the name of the properties file containing Kafka properties. |
 | appConfigName | | Specifies the name of the application configuration containing Kafka properties. |
-| startPosition | End | Specifies whether the operator should start reading from the end of the topic, or start reading all messages from the beginning of the topic. Valid options include: `Beginning`, `End`.
+| startPosition | End | Specifies whether the operator should start reading from the end of the topic, or start reading all messages from the beginning of the topic. Valid options include: `Beginning`, `End`. If not specified, the default value is `End`.
 | topic | | Specifies the topic or topics that the consumer should subscribe to. To assign the consumer to specific partitions, use the **partitions** parameter. |
 | partition | | Specifies the partitions that the consumer should be assigned to for each of the topics specified. It should be noted that using this parameter will "assign" the consumer to the specified topics, rather than "subscribe" to them. This implies that the consumer will not use Kafka's group management feature. |
 | outputKeyAttributeName | "key" | Specifies the output attribute name that should contain the key. If not specified, the operator will attempt to store the message in an attribute named 'key'. |
