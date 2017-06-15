@@ -32,7 +32,7 @@ The operator supports the following SPL types for the key and message attributes
 
 The operator will automatically select the appropriate serializers for the key and message based on their types. The following table outlines which serializer will be used given a particular type:
 
-| Deserializer | SPL Types |
+| Serializer | SPL Types |
 | --- | --- |
 | org.apache.kafka.common.serialization.StringSerializer | rstring |
 | org.apache.kafka.common.serialization.IntegerSerializer | int32, uint32 |
