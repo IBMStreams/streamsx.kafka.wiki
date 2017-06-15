@@ -61,18 +61,18 @@ The operator can be part of a consistent region, however it cannot be the start 
 
 | Exception | Handling |
 | --- | --- |
-| **InterruptException** | Rethrow the exception and restart the operator |
-| **SerializationException** | ?? (**TODO**) |
-| **TimeoutException** - | (**TODO**) |
-| **KafkaException** - | (**TODO**) |
+| **InterruptException** | Rethrow the exception, causing operator to restart |
+| **SerializationException** | Rethrow the exception, causing operator to restart |
+| **TimeoutException** - | Rethrow the exception, causing operator to restart |
+| **KafkaException** - | Rethrow the exception, causing operator to restart |
 
 #### Asynchronous exceptions caught in Callback
 
 | Exception | Handling |
 | --- | --- |
-| **InvalidTopicException** | Fatal, non-retriable. Rethrow exception and restart operator. |
-| **OffsetMetadataTooLargeException** | Fatal, non-retriable. Rethrow exception and restart operator. |
-| **RecordBatchTooLargeException** | Fatal, non-retriable. Rethrow exception and restart operator. |
-| **RecordTooLargeException** | Fatal, non-retriable. Rethrow exception and restart operator. |
-| **UnknownServerException** | Fatal, non-retriable. Rethrow exception and restart operator. |
-| **CorruptRecordException** | Retriable. If caught in callback, rethrow exception and restart operator. |
+| **InvalidTopicException** | Fatal, non-retriable. Rethrow the exception, causing operator to restart. |
+| **OffsetMetadataTooLargeException** | Fatal, non-retriable. Rethrow the exception, causing operator to restart. |
+| **RecordBatchTooLargeException** | Fatal, non-retriable. Rethrow the exception, causing operator to restart. |
+| **RecordTooLargeException** | Fatal, non-retriable. Rethrow the exception, causing operator to restart. |
+| **UnknownServerException** | Fatal, non-retriable. Rethrow the exception, causing operator to restart. |
+| **CorruptRecordException** | Retriable (if `retries` > 0). If caught in callback, rethrow the exception, causing operator to restart. |
