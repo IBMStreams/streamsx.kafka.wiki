@@ -8,6 +8,7 @@
 | Toolkit Version | Supported Kafka Version | Release Date |
 | --- | --- | --- |
 | v1.0.0 | v0.10.x | End of June 2017 |
+| v1.1.0 | v0.10.x | End of July |
 | v2.0.0 | v0.11.x | July-Aug 2017 |
 | v3.0.0 | v0.12.x | TBD |
 
@@ -15,6 +16,9 @@
  * Initial release of Kafka toolkit
  * Support for Kafka v0.10.x
  * Support for *at least once* message semantic
+
+### v1.1.0 (End of July 2017)
+ * Add a parameter to allow users to dynamically set the client ID
 
 ### v2.0.0 (July - Aug 2017)
  * Support for Kafka v0.11.x
