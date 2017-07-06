@@ -6,7 +6,7 @@
 # Schedule and Roadmap
 
 | Toolkit Version | Supported Kafka Version | Release Date | Status |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | v1.0.0 | v0.10.x | End of June 2017 | Unreleased |
 | v1.1.0 | v0.10.x | End of July 2017 | Unreleased |
 | v2.0.0 | v0.11.x | July-Aug 2017 | Unreleased |
