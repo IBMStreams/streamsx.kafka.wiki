@@ -1,0 +1,12 @@
+The following steps should be followed to generate a new release:
+
+ * In your local workspace, run `git flow release start vX.Y.Z` (assuming git-flow is installed)
+ * In the `release/vX.Y.Z` branch:
+   * Bump `info.xml` version number
+   * Generate a release by running `gradle release`
+   * Run a greenthread test against the **release** (not the toolkit in your git repo)
+* Merge `release/vX.Y.Z` into *both* `master` and `develop` by running `git flow release finish vX.Y.Z`
+* Push `master` and `develop` to Github repo (git push)
+* Push the tag to the Github repo (git push --tags)
+* Generate a release on Github using the pushed tag
+* DONE!
