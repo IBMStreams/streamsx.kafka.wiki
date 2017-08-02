@@ -15,7 +15,7 @@ The following steps should be followed to generate a new release:
    * `git add info.xml`
    * `git commit -m "Update version to vX.Y.Z"`
    * `git flow release finish vX.Y.Z`
- * Push `master` and `develop` to Github repo (git push)
- * Push the tag to the Github repo (git push --tags)
+ * Push `master` and `develop` to Github repo: `git push`
+ * Push the tag to the Github repo: `git push --tags`
  * Generate a release on Github using the pushed tag
  * DONE!
