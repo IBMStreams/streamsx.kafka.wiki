@@ -12,6 +12,7 @@ The following steps should be followed to generate a new release:
    1. Run the sample: `streamtool submitjob output/<sample_name>/<sample_name>.sab`
    1. **DELETE** the toolkit from `/tmp`
  * Merge `release/vX.Y.Z` into *both* `master` and `develop`:
+   * `gradle clean`
    * `git add info.xml`
    * `git commit -m "Update version to vX.Y.Z"`
    * `git flow release finish vX.Y.Z`
