@@ -2,7 +2,7 @@ The following steps should be followed to generate a new release:
 
  * In your local workspace, run `git flow release start vX.Y.Z` (assuming git-flow is installed)
    * You should now be in the `release/vX.Y.Z` branch
- * Bump `info.xml` version number
+ * Bump `com.ibm.streamsx.kafka/info.xml` version number
  * Generate a release by running `gradle release`
  * Run a greenthread test against the **release** (not the toolkit in your git repo)
    1. Extract the generated release in `/tmp`
@@ -13,7 +13,7 @@ The following steps should be followed to generate a new release:
    1. **DELETE** the toolkit from `/tmp`
  * Merge `release/vX.Y.Z` into *both* `master` and `develop`:
    * `gradle clean`
-   * `git add info.xml`
+   * `git add com.ibm.streamsx.kafka/info.xml`
    * `git commit -m "Update version to vX.Y.Z"`
    * `git flow release finish vX.Y.Z`
  * Push `master` and `develop` to Github repo: `git push`
