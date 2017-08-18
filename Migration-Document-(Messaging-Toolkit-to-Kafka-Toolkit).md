@@ -18,7 +18,6 @@ Developers with applications using the Kafka operators from `com.ibm.streamsx.me
 | **kafkaProperty** parameter | Removed in `KafkaConsumer` | The `KafkaConsumer` supports loading properties via property files (**propertiesFile** param) or application configurations (**appConfigName** param). |
 | **keyAttribute** parameter | Renamed to **outputKeyAttributeName** | Applications should replace the **keyAttribute** parameter with the **outputKeyAttributeName** parameter. |
 | **messageAttribute** parameter | Renamed to **outputMessageAttributeName** | Application should replace the **messageAttribute** parameter with the **outputMessageAttributeName** parameter. |
-| **partition** parameter | Behaviour changed in `KafkaConsumer` | In the `com.ibm.streamsx.messaging` toolkit, the **partition** parameter could only be used with a single topic. In the new `KafkaConsumer` operator, the consumer will be assigned to the specified partitions for each of the topics. It is the user's responsibility to ensure that the topics have the required number of partitions. In the event that a topic does not contain a specified partition, the operator will throw an exception during runtime. |
 
 ### KafkaProducer Changes
 
