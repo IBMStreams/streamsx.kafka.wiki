@@ -9,6 +9,7 @@
 | --- | --- | --- | --- |
 | v1.0.0 | v0.10.x | End of June 2017 | Released |
 | v1.1.0 | v0.10.x | End of July 2017 | Released |
+| v1.2.0 | v0.10.x | Fall 2017 | Unreleased |
 | v1.3.0 | v0.11.x | Fall 2017 | Unreleased |
 | TBD | v1.x | TBD | Unreleased |
 
