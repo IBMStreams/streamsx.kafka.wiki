@@ -9,8 +9,8 @@
 | --- | --- | --- | --- |
 | v1.0.0 | v0.10.x | End of June 2017 | Released |
 | v1.1.0 | v0.10.x | End of July 2017 | Released |
-| v2.0.0 | v0.11.x | July-Aug 2017 | Unreleased |
-| v3.0.0 | v0.12.x | TBD | Unreleased |
+| v1.3.0 | v0.11.x | Fall 2017 | Unreleased |
+| TBD | v1.x | TBD | Unreleased |
 
 ### v1.0.0 (End of June 2017)
  * Initial release of Kafka toolkit
@@ -20,10 +20,10 @@
 ### v1.1.0 (End of July 2017)
  * Add a parameter to allow users to dynamically set the client ID
 
-### v2.0.0 (July - Aug 2017)
+### v1.3.0 (Fall 2017)
  * Support for Kafka v0.11.x
  * Implement Kafka's exactly once and transactional messaging API ( [KIP-98](https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging) )
 
-### v3.0.0 (???)
- * Support for Kafka v0.12.x
- * !! Kafka v0.12 release date not yet available !!
+### vNext (???)
+ * Support for Kafka v1.x
+ * !! Kafka v1.x release date not yet available !!
