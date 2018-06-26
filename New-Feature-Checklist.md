@@ -10,3 +10,4 @@ The following are a set of guidelines for adding a new feature
   * Add a topology-based test case to the `tests/KafkaTests` project
 * Generate the SPLDoc (see [HERE](https://github.com/IBMStreams/streamsx.kafka/wiki/SPLDoc-Process) for how to do this)
   * After pushing docs to `gh-pages`, verify that they are visible and correct when navigating to <https://ibmstreams.github.io/streamsx.kafka/>
+* Upgrade toolkit version appropriately.
